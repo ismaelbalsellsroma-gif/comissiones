@@ -15,7 +15,9 @@ Bodegón). Los datos se introducen manualmente; no hay integraciones externas.
 
 ## Fase actual
 
-**Fase 1 — Setup completa.** En el repo encontrarás:
+**Fases 1 y 2 completas.**
+
+Fase 1 — Setup:
 
 - Proyecto Next.js configurado con todas las dependencias.
 - `prisma/schema.prisma` con el modelo de datos completo.
@@ -25,7 +27,18 @@ Bodegón). Los datos se introducen manualmente; no hay integraciones externas.
   funcional, con middleware que protege todo el grupo `(app)`.
 - Configuración de Vitest, Prettier y ESLint.
 
-Próxima parada: Fase 2 (módulo de cálculo + tests).
+Fase 2 — Módulo de cálculo puro:
+
+- `src/lib/calculo/` con los 3 bloques (A, B, C), determinación de nivel,
+  bonus, condiciones mínimas, consistencia trimestral y mensajes accionables.
+- Sin dependencias de Prisma ni UI: son funciones puras.
+- 58 tests en Vitest cubriendo los 8 grupos del prompt (umbrales de bloques,
+  escalonados, límites de nivel, activación por condiciones mínimas,
+  consistencia, datos incompletos, integración).
+- Script de demo: `npx tsx scripts/demo-isidro.ts` calcula un caso real y
+  lo imprime por consola.
+
+Próxima parada: Fase 3 (BD + seed).
 
 ## Variables de entorno
 
