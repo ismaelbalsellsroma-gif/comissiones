@@ -1,0 +1,105 @@
+// Prisma schema for Grup Brillo variable compensation app
+// Datasource: Postgres (Vercel Postgres / Neon)
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Preparado para cuando se añada NextAuth. No se usa en la fase 1
+// pero el modelo existe para evitar migraciones disruptivas.
+model User {
+  id       String   @id @default(cuid())
+  email    String   @unique
+  nombre   String?
+  rol      String // "direccion" | "gerente"
+  localId  String?
+  local    Local?   @relation(fields: [localId], references: [id])
+  creadoEn DateTime @default(now())
+}
+
+model Local {
+  id                  String   @id @default(cuid())
+  nombre              String
+  slug                String   @unique
+  facturacionMinima   Float
+  minResenas          Int
+  bonusBronce         Float
+  bonusPlata          Float
+  bonusOro            Float
+  bonusPlatino        Float
+  defaultFoodCost     Float?
+  defaultBeverageCost Float?
+  defaultGastos       Float?
+  defaultNotaGoogle   Float?
+  creadoEn            DateTime @default(now())
+
+  meses    MesDatos[]
+  gerentes Gerente[]
+  users    User[]
+}
+
+model Gerente {
+  id      String @id @default(cuid())
+  nombre  String
+  rol     String // "sala" | "cocina"
+  localId String
+  local   Local  @relation(fields: [localId], references: [id])
+}
+
+model MesDatos {
+  id      String @id @default(cuid())
+  localId String
+  local   Local  @relation(fields: [localId], references: [id])
+  ano     Int
+  mes     Int
+
+  // Bloque A — Rentabilidad
+  facturacionTotal        Float?
+  costeComida             Float?
+  costeBebida             Float?
+  gastosGenerales         Float?
+  objetivoFoodCost        Float?
+  objetivoBeverageCost    Float?
+  objetivoGastosGenerales Float?
+
+  // Bloque B — Ventas
+  presupuestoFacturacion Float?
+  pctBebida              Float?
+  pctPostres             Float?
+  mixBajoHasta           Float?
+  mixCorrectoHasta       Float?
+
+  // Bloque C — Operativa
+  notaGoogle                Float?
+  objetivoNotaGoogle        Float?
+  resenasNuevas             Int?
+  resenasRespondidasATiempo Boolean?
+  escandallosActualizados   Boolean?
+  semanasStockATiempo       Int?
+
+  // Condiciones mínimas
+  beneficio Float?
+
+  cerrado       Boolean  @default(false)
+  actualizadoEn DateTime @updatedAt
+  creadoEn      DateTime @default(now())
+
+  productos ProductoMes[]
+
+  @@unique([localId, ano, mes])
+}
+
+model ProductoMes {
+  id         String   @id @default(cuid())
+  mesDatosId String
+  mesDatos   MesDatos @relation(fields: [mesDatosId], references: [id], onDelete: Cascade)
+  nombre     String
+  objetivo   Int
+  vendidos   Int?
+  orden      Int
+}
