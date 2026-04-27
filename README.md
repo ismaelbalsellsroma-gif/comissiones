@@ -121,6 +121,25 @@ Cuando se añada NextAuth (fase futura), esta capa se reemplaza:
 
 Los puntos a cambiar están marcados con `// TODO: auth` / `// TODO: NextAuth`.
 
+## Probar en GitHub Codespaces
+
+La forma más rápida de ver la app sin instalar nada en local: abre un
+Codespace y el `.devcontainer/` se encarga de Postgres, dependencias,
+schema, seed y dev server.
+
+1. En GitHub: **Code → Codespaces → Create codespace on
+   `claude/commission-tracking-app-iLeZG`** (o la rama que corresponda).
+2. Espera 1-2 minutos al primer arranque (instala dependencias y siembra
+   datos). Verás los logs en la pestaña inferior de VS Code.
+3. Cuando aparezca el aviso «Port 3000 was forwarded», ábrelo en el
+   navegador.
+4. Contraseña por defecto: `grupbrillo` (definida en
+   `.devcontainer/docker-compose.yml`; cámbiala antes de compartir el
+   Codespace si quieres algo distinto).
+
+Al detener y volver a arrancar el Codespace, los datos persisten en el
+volumen de Postgres y el dev server vuelve a levantarse solo.
+
 ## Despliegue en Vercel
 
 1. **Subir el repo a GitHub** (ya conectado a `ismaelbalsellsroma-gif/comissiones`).
