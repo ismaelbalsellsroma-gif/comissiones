@@ -42,27 +42,40 @@ Próxima parada: Fase 3 (BD + seed).
 
 ## Variables de entorno
 
-Copia `.env.example` a `.env` y rellena:
+`npm run init` te crea un `.env` a partir de `.env.example`. Si quieres
+hacerlo a mano, copia el fichero y ajusta:
 
-| Variable       | Uso                                                                 |
-| -------------- | ------------------------------------------------------------------- |
-| `DATABASE_URL` | Cadena de conexión a Postgres                                       |
-| `APP_PASSWORD` | Contraseña de acceso a la app (también firma la cookie de sesión) . |
+| Variable       | Uso                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| `DATABASE_URL` | Local: `file:./dev.db` (SQLite). Producción: cadena de Postgres (Vercel Postgres / Neon).      |
+| `APP_PASSWORD` | Contraseña de acceso a la app (también firma la cookie de sesión).                             |
 
 Al cambiar `APP_PASSWORD` se invalidan todas las sesiones existentes.
 
-## Desarrollo local
+## Desarrollo local (Windows / Mac / Linux)
+
+Sólo necesitas Node 20+. La BD por defecto es SQLite (un fichero local,
+sin servicios externos).
 
 ```bash
+git clone https://github.com/ismaelbalsellsroma-gif/comissiones
+cd comissiones
+git checkout claude/commission-tracking-app-iLeZG
 npm install
-# Asegúrate de tener una BD Postgres accesible en DATABASE_URL.
-# Opciones rápidas: Neon (gratis) o docker-compose con postgres:16.
-npm run db:migrate    # crea las tablas (solo al añadir migraciones)
+npm run init     # crea .env, aplica el schema y siembra los 4 locales
 npm run dev
 ```
 
-La app corre en http://localhost:3000. En la primera visita pedirá la
-contraseña de `APP_PASSWORD`.
+Abre http://localhost:3000. La contraseña por defecto es `grupbrillo`.
+
+> El fichero SQLite vive en `prisma/dev.db` (gitignored). Para empezar de
+> cero borra ese fichero y vuelve a `npm run init`.
+
+### Cambiar a Postgres
+
+Para producción (Vercel + Neon, etc.) edita `prisma/schema.prisma` y
+cambia el `provider` a `"postgresql"`, luego pon una `DATABASE_URL` de
+Postgres en `.env` y aplica con `npx prisma db push`.
 
 ### Tests
 

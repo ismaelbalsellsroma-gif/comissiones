@@ -1,8 +1,9 @@
 // Prisma schema for Grup Brillo variable compensation app
-// Datasource: Postgres (Vercel Postgres / Neon)
+// Datasource: SQLite local (single file). Para producción puedes cambiar
+// `provider` a "postgresql" y ajustar DATABASE_URL.
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 

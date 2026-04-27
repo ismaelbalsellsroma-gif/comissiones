@@ -16,6 +16,7 @@
     "db:deploy": "prisma migrate deploy",
     "db:studio": "prisma studio",
     "db:seed": "tsx --env-file=.env prisma/seed.ts",
+    "init": "node scripts/init.mjs",
     "postinstall": "prisma generate"
   },
   "prisma": {
